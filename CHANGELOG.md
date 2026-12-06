@@ -10,6 +10,20 @@ moves when TPTP moves, not when this library does.
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-06
+
+### Changed
+
+- The parser is regenerated from TPTP BNF v10.0.0.2, which `Tptp.bnf_version/0` now
+  reports; it was v10.0.0.1. This breaks callers that name what it removed:
+  - `<tff_monotype>` (`::=`) no longer admits `(<tff_mapping_type>)`
+
+  The BNF records what changed:
+
+  ```text
+  % v10.0.0.2 - Removed unnecessary (I think) ()s from around <tff_mapping_type> in <tff_monotype>.
+  ```
+
 ## [0.4.0] - 2026-11-19
 
 ### Removed
@@ -505,6 +519,7 @@ files, and are recorded under Notes below.
   arity, and `Tptp.Lint.Table` keys on the name alone and cannot express it yet.
 
 [Unreleased]: https://github.com/jcschuster/tptp/compare/v0.3.6...HEAD
+[0.5.0]: https://github.com/jcschuster/tptp/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/jcschuster/tptp/compare/v0.3.6...v0.4.0
 [0.3.6]: https://github.com/jcschuster/tptp/compare/v0.3.5...v0.3.6
 [0.3.5]: https://github.com/jcschuster/tptp/compare/v0.3.4...v0.3.5

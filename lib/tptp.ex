@@ -278,7 +278,7 @@ defmodule Tptp do
   code cannot interpret.
 
       iex> Tptp.bnf_version()
-      "10.0.0.1"
+      "10.0.0.2"
   """
   @spec bnf_version() :: binary()
   def bnf_version, do: @bnf_version
