@@ -121,6 +121,7 @@ defmodule Tptp.Printer.Shapes do
   def shape(:tff_defined_plain, 2), do: [:slot, "(", :slot, ")"]
   def shape(:tff_infix_unary, 2), do: [:slot, "!=", :slot]
   def shape(:tff_mapping_type, 2), do: [:slot, ">", :slot]
+  def shape(:tff_monotype, 1), do: ["(", :slot, ")"]
   def shape(:tff_non_atomic_type, 1), do: ["(", :slot, ")"]
   def shape(:tff_or_formula, 2), do: [:slot, "|", :slot]
   def shape(:tff_plain_atomic, 2), do: [:slot, "(", :slot, ")"]

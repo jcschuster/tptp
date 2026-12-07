@@ -12,9 +12,9 @@ Two files are redistributed, each carried unmodified:
 
     priv/bnf/SyntaxBNF-v10.0.0.2
         The TPTP syntax BNF, version 10.0.0.2, attributed to the TPTP and taken from
-        https://github.com/TPTPWorld/SyntaxBNF at commit 9ca47891 of 2026-12-06:
-        https://raw.githubusercontent.com/TPTPWorld/SyntaxBNF/9ca4789131723b162093fb8e3e0c314465c0d8ca/SyntaxBNF-v10.0.0.2
-        sha256 2039ac3960d092bfd779b89413875f52f091751b6da23b121e2eb52ba50e6ed7
+        https://github.com/TPTPWorld/SyntaxBNF at commit 8a2ce94b of 2026-12-07:
+        https://raw.githubusercontent.com/TPTPWorld/SyntaxBNF/8a2ce94b83a2929178e1f0ab754e15eaee75b748/SyntaxBNF-v10.0.0.2
+        sha256 784c81a06579941ff98c7303960984c3ea6f8e5f64031629a7dd7d3275284900
 
     priv/bnf/SZSOntology.bnf
         The BNF of the three SZS ontologies, licensed CC BY 4.0 by its repository

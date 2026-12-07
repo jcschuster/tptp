@@ -274,7 +274,7 @@ Rootsymbol 'TPTP_input'.
 'tff_non_atomic_type' -> 'lparen' 'tff_non_atomic_type' 'rparen' : {'$node', 'tff_non_atomic_type', 2, ['$2'], '$1', '$3'}.
 'tf1_quantified_type' -> 'type_quantifier' 'lbracket' 'tff_variable_list' 'rbracket' 'colon' 'tff_monotype' : {'$node', 'tf1_quantified_type', 0, ['$1', '$3', '$6'], nil, nil}.
 'tff_monotype' -> 'tff_atomic_type' : '$1'.
-'tff_monotype' -> 'tff_mapping_type' : '$1'.
+'tff_monotype' -> 'lparen' 'tff_mapping_type' 'rparen' : {'$node', 'tff_monotype', 1, ['$2'], '$1', '$3'}.
 'tff_monotype' -> 'tf1_quantified_type' : '$1'.
 'tff_unitary_type' -> 'tff_atomic_type' : '$1'.
 'tff_unitary_type' -> 'lparen' 'tff_xprod_type' 'rparen' : {'$node', 'tff_unitary_type', 1, ['$2'], '$1', '$3'}.
