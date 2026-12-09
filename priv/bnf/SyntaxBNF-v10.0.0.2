@@ -1,6 +1,7 @@
 %--------------------------------------------------------------------------------------------------
 % v10.0.0.1 - Removed redundant ()s from <real>, <unsigned_real>, <exp_integer>, <rational>,
 %             <integer>, <unsigned_integer>, <do_char>, <sq_char>, <alpha>, <alpha_numeric>.
+% v10.0.0.2 - Added ()s to (<thf_mapping_type>) in <thf_atomic_type>.
 %--------------------------------------------------------------------------------------------------
 %----README ... this header provides important meta- and usage information
 %----
@@ -130,8 +131,8 @@
 <thf_unitary_term>     ::= <thf_atomic_formula> | <variable> | (<thf_logic_formula>)
 <thf_conn_term>        ::= <nonassoc_connective> | <assoc_connective> | <infix_equality> |
                            <infix_inequality> | <thf_unary_connective>
-%----Note that syntactically this allows (p @ =), but for = the first argument must be known to
-%----infer the type of =, so that's not allowed, i.e., only (= @ p).
+%----Note that syntactically this allows (p @ (=)), but for (=) the first argument must be known to
+%----infer the type of (=), so that's not allowed, i.e., only ((=) @ p).
 <thf_tuple>            ::= [] | [<thf_formula_list>]
 %----Allows first-order functional style in THF for $words, e.g., $distinct. Damn, to make ITV
 %----work I have to allow <functor>(<thf_arguments>), but that's not for THF logic.
@@ -154,7 +155,7 @@
 %----      | (<thf_binary_type>)
 <thf_unitary_type>     ::= <thf_unitary_formula>
 <thf_unitary_type>     :== <thf_atomic_type> | <th1_quantified_type>
-<thf_atomic_type>      :== <type_constant> | <defined_type> | <variable> | <thf_mapping_type> |
+<thf_atomic_type>      :== <type_constant> | <defined_type> | <variable> | (<thf_mapping_type>) |
                            (<thf_atomic_type>)
 <th1_quantified_type>  :== <type_quantifier> [<thf_variable_list>] : <thf_unitary_type>
 

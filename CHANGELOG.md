@@ -10,6 +10,18 @@ moves when TPTP moves, not when this library does.
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-07
+
+### Changed
+
+- The parser is regenerated from TPTP BNF v10.0.0.2, which `Tptp.bnf_version/0` now
+  reports; it was v10.0.0.1. The `::=` grammar is unchanged; the BNF records what
+  changed:
+
+  ```text
+  % v10.0.0.2 - Added ()s to (<thf_mapping_type>) in <thf_atomic_type>.
+  ```
+
 ## [0.4.0] - 2026-11-19
 
 ### Removed
@@ -505,6 +517,7 @@ files, and are recorded under Notes below.
   arity, and `Tptp.Lint.Table` keys on the name alone and cannot express it yet.
 
 [Unreleased]: https://github.com/jcschuster/tptp/compare/v0.3.6...HEAD
+[0.4.1]: https://github.com/jcschuster/tptp/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/jcschuster/tptp/compare/v0.3.6...v0.4.0
 [0.3.6]: https://github.com/jcschuster/tptp/compare/v0.3.5...v0.3.6
 [0.3.5]: https://github.com/jcschuster/tptp/compare/v0.3.4...v0.3.5
