@@ -283,6 +283,7 @@ defmodule Mix.Tasks.Tptp.Corpus do
         })
 
         try do
+          Tptp.reserve_heap(File.stat!(path).size)
           fun.(path)
         catch
           :error, reason -> exit({reason, __STACKTRACE__})

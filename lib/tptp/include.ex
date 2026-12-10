@@ -189,6 +189,8 @@ defmodule Tptp.Include do
       assignments
       |> Task.async_stream(
         fn {{canonical, contents}, id} ->
+          Tptp.reserve_heap(byte_size(contents))
+
           {:ok, file, _diagnostics} =
             Tptp.from_string(contents, Keyword.merge(options, file: id, path: canonical))
 

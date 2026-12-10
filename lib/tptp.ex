@@ -283,6 +283,15 @@ defmodule Tptp do
   @spec bnf_version() :: binary()
   def bnf_version, do: @bnf_version
 
+  # For a process about to parse `bytes` of source with `from_string/2`. Without it
+  # the heap grows by repeated fullsweeps, which on a megabyte-sized file is most
+  # of the parse. Two words per byte is under the 2.4–3.3 a parse ends at, so the
+  # reservation never exceeds what the parse would use, and it parses NUM924^4.p
+  # (1.4 MB) and ITP286^3.p (4.5 MB) in a third to two fifths of the time.
+  @doc false
+  @spec reserve_heap(non_neg_integer()) :: non_neg_integer()
+  def reserve_heap(bytes), do: Process.flag(:min_heap_size, 2 * bytes)
+
   @spec gather(
           binary(),
           non_neg_integer(),

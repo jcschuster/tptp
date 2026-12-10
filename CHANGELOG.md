@@ -10,6 +10,19 @@ moves when TPTP moves, not when this library does.
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-10
+
+### Changed
+
+- Each process that parses an included file, under `Tptp.Unit` and `Tptp.Include`,
+  starts with a heap sized to the file, two words per source byte, rather than
+  growing it through repeated full collections. Parsing `ITP022^4.p` with its 144
+  includes (59 MB) takes 2.5–3.1 s rather than 4.5–5.1 s on eight cores. The root
+  file is still parsed in the caller's process, which is left untouched. A parse
+  ends at 2.4–3.3 words per byte, so the reservation stays below what the parse
+  would allocate anyway. `mix tptp.corpus` and `mix tptp.census` size their
+  per-file processes the same way.
+
 ## [0.4.1] - 2026-12-07
 
 ### Changed
@@ -517,6 +530,7 @@ files, and are recorded under Notes below.
   arity, and `Tptp.Lint.Table` keys on the name alone and cannot express it yet.
 
 [Unreleased]: https://github.com/jcschuster/tptp/compare/v0.3.6...HEAD
+[0.4.2]: https://github.com/jcschuster/tptp/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/jcschuster/tptp/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/jcschuster/tptp/compare/v0.3.6...v0.4.0
 [0.3.6]: https://github.com/jcschuster/tptp/compare/v0.3.5...v0.3.6
