@@ -28,6 +28,7 @@ permissions:
 env:
   MIX_ENV: test
   TPTP: ${{ github.workspace }}/TPTP
+  TPTP_VERSION: 10.0.1
 
 jobs:
   sweep:
@@ -60,10 +61,10 @@ jobs:
       - name: Download the TPTP library
         run: |
           df -h /
-          curl -sSfL https://tptp.org/TPTP/Distribution/TPTP-v10.0.0.tgz -o TPTP.tgz
+          curl -sSfL https://tptp.org/TPTP/Distribution/TPTP-v$TPTP_VERSION.tgz -o TPTP.tgz
           mkdir -p "$TPTP"
           tar -xzf TPTP.tgz --strip-components=1 -C "$TPTP" \
-            --wildcards 'TPTP-v10.0.0/Problems/*' 'TPTP-v10.0.0/Axioms/*'
+            --wildcards "TPTP-v$TPTP_VERSION/Problems/*" "TPTP-v$TPTP_VERSION/Axioms/*"
           rm TPTP.tgz
           find "$TPTP/Problems" -name '*.p' -size +20000000c -delete
           df -h /
