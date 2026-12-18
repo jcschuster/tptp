@@ -14,6 +14,10 @@ name: bnf
 # not run on it. Set a BNF_PR_TOKEN secret (a fine-grained token with contents and
 # pull-request write access) to have it run; without one, the pull request is still
 # opened and the tests below are its only check.
+#
+# The same night, the library job opens an issue when tptp.org distributes a TPTP
+# library newer than corpus.yml's TPTP_VERSION. It does not bump it: the README's
+# coverage claims are a full sweep's results, so the bump waits for one.
 
 on:
   schedule:
@@ -132,3 +136,34 @@ jobs:
             --description "Regenerates from a new TPTP BNF; merging releases" 2>/dev/null || true
           gh pr create "${draft[@]}" --base main --head "$branch" --label bnf-update \
             --title "TPTP BNF v$BNF, release $VERSION" --body-file "$RUNNER_TEMP/body.md"
+
+  library:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # One issue per library version, open or closed: closing it is an answer.
+      - name: Report a newer TPTP library, if there is one
+        run: |
+          pinned=$(grep -oP '^\s+TPTP_VERSION: \K\S+' .github/workflows/corpus.yml)
+          latest=$(curl -sSfL https://tptp.org/TPTP/Distribution/ |
+            grep -oE 'TPTP-v[0-9]+(\.[0-9]+)+\.tgz' | grep -oE '[0-9]+(\.[0-9]+)+' | sort -uV | tail -n 1)
+          if [ "$(printf '%s\n' "$pinned" "$latest" | sort -V | tail -n 1)" = "$pinned" ]; then
+            echo "TPTP v$pinned is current"
+            exit 0
+          fi
+
+          title="TPTP library v$latest"
+          seen=$(gh issue list --state all --search "\"$title\" in:title" --json title \
+            --jq "map(select(.title == \"$title\")) | length")
+          if [ "$seen" != 0 ]; then
+            echo "an issue for v$latest exists; nothing to do"
+            exit 0
+          fi
+
+          gh issue create --title "$title" --body "tptp.org distributes TPTP v$latest; \`corpus.yml\` sweeps v$pinned. To move to it: set \`TPTP_VERSION\` in \`.github/workflows/corpus.yml\`, run the full \`mix tptp.corpus\` and \`mix tptp.census\` against it, and update \`reports/\` and the README's coverage section from their results."

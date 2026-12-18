@@ -129,6 +129,7 @@ sed -i "s/@version \"$version\"/@version \"$next\"/" mix.exs
 sed -i -E "s/^version: \".*\"/version: \"$next\"/; s/^date-released: \".*\"/date-released: \"$today\"/" \
   CITATION.cff
 sed -i -E "s/\"version\": \"[^\"]+\"/\"version\": \"$next\"/" .zenodo.json
+sed -i -E "s/tptp [0-9.]+ \(BNF v[0-9.]+\)/tptp $next (BNF v$new)/" .github/ISSUE_TEMPLATE/bug.yml
 
 # The lines of the new BNF's history block, up to the banner closing it, that the old
 # one lacks. Not the entries after the old version's: v10.0.0.0 restarted the history,
