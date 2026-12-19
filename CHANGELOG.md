@@ -10,6 +10,17 @@ moves when TPTP moves, not when this library does.
 
 ## [Unreleased]
 
+## [0.4.3] - 2026-12-19
+
+### Changed
+
+- The parser is regenerated from TPTP BNF v10.0.1.1, which `Tptp.bnf_version/0` now
+  reports; it was v10.0.0.2. The BNF records what changed:
+
+  ```text
+  % v10.0.1.1 - Reordered <defined_proposition> and <defined_predicate>
+  ```
+
 ## [0.4.2] - 2026-12-10
 
 ### Changed
@@ -530,6 +541,7 @@ files, and are recorded under Notes below.
   arity, and `Tptp.Lint.Table` keys on the name alone and cannot express it yet.
 
 [Unreleased]: https://github.com/jcschuster/tptp/compare/v0.3.6...HEAD
+[0.4.3]: https://github.com/jcschuster/tptp/compare/v0.4.2...v0.4.3
 [0.4.2]: https://github.com/jcschuster/tptp/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/jcschuster/tptp/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/jcschuster/tptp/compare/v0.3.6...v0.4.0
