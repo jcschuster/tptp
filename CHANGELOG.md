@@ -10,15 +10,15 @@ moves when TPTP moves, not when this library does.
 
 ## [Unreleased]
 
-## [0.4.3] - 2026-12-17
+## [0.4.3] - 2026-12-21
 
 ### Changed
 
-- The parser is regenerated from TPTP BNF v10.0.1.0, which `Tptp.bnf_version/0` now
+- The parser is regenerated from TPTP BNF v10.0.1.1, which `Tptp.bnf_version/0` now
   reports; it was v10.0.0.2. The BNF records what changed:
 
   ```text
-  % v10.0.1.0 
+  % v10.0.1.1 - Reordered <defined_proposition> and <defined_predicate>
   ```
 
 ## [0.4.2] - 2026-12-10

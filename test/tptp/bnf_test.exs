@@ -25,7 +25,7 @@ defmodule Tptp.BnfTest do
     test "finds the expected number of rules per separator", %{rules: rules} do
       assert Enum.frequencies_by(rules, & &1.separator) == %{
                "::=" => 229,
-               ":==" => 66,
+               ":==" => 67,
                "::-" => 18,
                ":::" => 37
              }
@@ -37,7 +37,7 @@ defmodule Tptp.BnfTest do
       end
 
       assert alternatives.("::=") == 438
-      assert alternatives.(":==") == 219
+      assert alternatives.(":==") == 223
     end
 
     test "leaves token and character-class rules unparsed", %{rules: rules} do
