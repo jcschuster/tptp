@@ -24,7 +24,10 @@ name: release
 on:
   push:
     tags: ["v*"]
-  pull_request:
+  # Not pull_request: that runs on refs/pull/<n>/merge, which the hex
+  # environment does not let deploy. This runs on main, with main's copy of
+  # this file, and only checks out the merge commit of a merged pull request.
+  pull_request_target:
     types: [closed]
     branches: [main]
 
