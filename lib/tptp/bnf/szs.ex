@@ -19,9 +19,8 @@ defmodule Tptp.Bnf.Szs do
   Every rule but two has exactly one terminal alternative, spelled as the rule's own
   name, and any number of single-nonterminal alternatives. The two exceptions are
   the root, `<SZS> ::= <Success> | <NoSuccess> | <Data>`, which has no terminal, and
-  `<inference_status_value>`, which is a list of lower-case mnemonics with no
-  nonterminal and is the rule `Tptp.Bnf.Generator.vocabularies/2` takes
-  `<status_value>` from. One terminal takes arguments:
+  `<status_value>`, which is a list of lower-case mnemonics with no
+  nonterminal, the same list the `SyntaxBNF` states under the same name. One terminal takes arguments:
   `<Assumed> ::= Assumed(<Unknown>,<Success>)`. The references inside the
   parentheses are the arguments' domains, not `isa` edges, and are exposed as
   `arguments/1`.
@@ -43,7 +42,7 @@ defmodule Tptp.Bnf.Szs do
   alias Tptp.Bnf.Rule
 
   @root "SZS"
-  @mnemonics "inference_status_value"
+  @mnemonics "status_value"
 
   @typedoc "One value as read from its rule."
   @type entry :: %{

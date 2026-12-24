@@ -25,7 +25,7 @@ defmodule Tptp.BnfTest do
     test "finds the expected number of rules per separator", %{rules: rules} do
       assert Enum.frequencies_by(rules, & &1.separator) == %{
                "::=" => 229,
-               ":==" => 67,
+               ":==" => 71,
                "::-" => 18,
                ":::" => 37
              }
@@ -37,7 +37,7 @@ defmodule Tptp.BnfTest do
       end
 
       assert alternatives.("::=") == 438
-      assert alternatives.(":==") == 223
+      assert alternatives.(":==") == 282
     end
 
     test "leaves token and character-class rules unparsed", %{rules: rules} do
@@ -62,9 +62,9 @@ defmodule Tptp.BnfTest do
 
   describe "read!/1 over the vendored SZS BNF" do
     test "skips the banner and reads every rule as syntactic", %{szs: szs} do
-      assert length(szs) == 114
+      assert length(szs) == 115
       assert Enum.all?(szs, &(&1.separator == "::="))
-      assert %Rule{lhs: "SZS", line: 5} = hd(szs)
+      assert %Rule{lhs: "SZS", line: 9} = hd(szs)
     end
 
     test "reads the one terminal that takes arguments", %{szs: szs} do
@@ -141,8 +141,7 @@ defmodule Tptp.BnfTest do
     test "prefers the syntactic rule when a name carries both", %{rules: rules} do
       definitions = Bnf.definitions(rules)
 
-      # Referenced from <inference_status>, defined by the SZS BNF alone.
-      refute Map.has_key?(definitions, "status_value")
+      assert definitions["status_value"] == ":=="
 
       assert definitions["formula_role"] == "::="
       assert definitions["thf_unitary_type"] == "::="
@@ -151,14 +150,14 @@ defmodule Tptp.BnfTest do
       assert definitions["alpha_numeric"] == ":::"
     end
 
-    test "fourteen names carry both a syntactic and a semantic rule", %{rules: rules} do
+    test "seventeen names carry both a syntactic and a semantic rule", %{rules: rules} do
       both =
         MapSet.intersection(
           names(rules, "::="),
           names(rules, ":==")
         )
 
-      assert MapSet.size(both) == 14
+      assert MapSet.size(both) == 17
       assert "formula_role" in both
       assert "thf_unitary_type" in both
     end

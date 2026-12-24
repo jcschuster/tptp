@@ -10,10 +10,8 @@ defmodule Mix.Tasks.Tptp.Gen do
   `yecc` ships with it and Mix compiles `src/*.yrl` automatically.
 
   Five files are generated. From the `SyntaxBNF`: `src/tptp_parser.yrl`,
-  `lib/tptp/printer/shapes.ex` and `test/support/bnf_oracle.ex`. From
-  `SZSOntology.bnf`: `lib/tptp/szs/ontology.ex`. From both:
-  `lib/tptp/bnf/vocabulary.ex`, whose `<status_value>` list the `SyntaxBNF`
-  references and the SZS BNF defines.
+  `lib/tptp/bnf/vocabulary.ex`, `lib/tptp/printer/shapes.ex` and
+  `test/support/bnf_oracle.ex`. From `SZSOntology.bnf`: `lib/tptp/szs/ontology.ex`.
 
       mix tptp.gen
       mix tptp.gen --check
@@ -62,7 +60,7 @@ defmodule Mix.Tasks.Tptp.Gen do
     bnf_path = Bnf.vendored_path!()
     szs_path = Bnf.szs_path!()
     {grammar, report} = Generator.generate(bnf_path)
-    {vocabulary, entries} = Generator.vocabularies(bnf_path, szs_path)
+    {vocabulary, entries} = Generator.vocabularies(bnf_path)
     {shapes, shape_count} = Generator.shapes(bnf_path)
     {ontology, szs_report} = Szs.generate(szs_path)
 
@@ -120,11 +118,6 @@ defmodule Mix.Tasks.Tptp.Gen do
       {"reserved_word", words} ->
         shell.info("  $-words TPTP defines: #{length(words)} (not a :== rule)")
 
-      {"status_value", words} ->
-        shell.info(
-          "  <status_value> #{length(words)} (from <inference_status_value> in the SZS BNF)"
-        )
-
       {name, words} ->
         shell.info("  <#{name}> #{length(words)}")
     end)
@@ -147,6 +140,6 @@ defmodule Mix.Tasks.Tptp.Gen do
     shell.info("values       #{report.values}")
     shell.info("isa edges    #{report.edges}")
     shell.info("ontologies   #{Enum.map_join(report.roots, ", ", &"<#{&1}>")}")
-    shell.info("mnemonics    #{report.mnemonics} in <inference_status_value>")
+    shell.info("mnemonics    #{report.mnemonics} in <status_value>")
   end
 end

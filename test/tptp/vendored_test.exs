@@ -26,8 +26,8 @@ defmodule Tptp.VendoredTest do
   @external_resource @notice
 
   @vendored %{
-    "priv/bnf/SyntaxBNF-v10.0.1.1" =>
-      "https://raw.githubusercontent.com/TPTPWorld/SyntaxBNF/master/SyntaxBNF-v10.0.1.1",
+    "priv/bnf/SyntaxBNF-v10.0.1.3" =>
+      "https://raw.githubusercontent.com/TPTPWorld/SyntaxBNF/master/SyntaxBNF-v10.0.1.3",
     "priv/bnf/SZSOntology.bnf" =>
       "https://raw.githubusercontent.com/TPTPWorld/SZSOntologies/master/BNF/SZSOntology.bnf"
   }

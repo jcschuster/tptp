@@ -10,6 +10,32 @@ moves when TPTP moves, not when this library does.
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-24
+
+### Added
+
+- `InstructionsOut` (`INO`, `:instructions_out`), a `ResourceOut` value of the
+  no-success ontology, from SZSOntologies v1.2.0, which `priv/bnf/SZSOntology.bnf`
+  now vendors. `Tptp.Szs.Ontology` has 113 values.
+
+### Changed
+
+- The parser is regenerated from TPTP BNF v10.0.1.3, which `Tptp.bnf_version/0` now
+  reports; it was v10.0.1.1. This breaks callers that name what it removed:
+  - `<tff_defined_term>` (`:==`) is no longer defined
+
+  The BNF records what changed:
+
+  ```text
+  % v10.0.1.2 - Removed <tff_defined_term> and <thf_defined_term> semantic rules.
+  %           - Added semantic rules for <tff_term> and <tff_unitary_term> that include
+  %             <defined_functor>(<tff_arguments>)
+  %           - Added semantic rule for <thf_defined_term> that includes <thf_fof_term>, which
+  %             is <defined_predicate>(<thf_arguments>) | <system_predicate>(<thf_arguments>) |
+  %             <predicate>(<thf_arguments>)
+  % v10.0.1.3 - Expanded <status_value> from https://github.com/TPTPWorld/SZSOntologies/
+  ```
+
 ## [0.4.3] - 2026-12-21
 
 ### Changed
@@ -540,7 +566,7 @@ files, and are recorded under Notes below.
   treated as different symbols" — so this compares two declarations at the same
   arity, and `Tptp.Lint.Table` keys on the name alone and cannot express it yet.
 
-[Unreleased]: https://github.com/jcschuster/tptp/compare/v0.3.6...HEAD
+[0.5.0]: https://github.com/jcschuster/tptp/compare/v0.4.3...v0.5.0
 [0.4.3]: https://github.com/jcschuster/tptp/compare/v0.4.2...v0.4.3
 [0.4.2]: https://github.com/jcschuster/tptp/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/jcschuster/tptp/compare/v0.4.0...v0.4.1

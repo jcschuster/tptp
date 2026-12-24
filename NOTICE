@@ -10,19 +10,19 @@ the MIT licence in LICENSE.
 
 Two files are redistributed, each carried unmodified:
 
-    priv/bnf/SyntaxBNF-v10.0.1.1
-        The TPTP syntax BNF, version 10.0.1.1, attributed to the TPTP and taken from
-        https://github.com/TPTPWorld/SyntaxBNF at commit ecc24d41 of 2026-12-19:
-        https://raw.githubusercontent.com/TPTPWorld/SyntaxBNF/ecc24d4137006cbd25bcc5d815fc5afaa46ae7f8/SyntaxBNF-v10.0.1.1
-        sha256 1fe2075856e5bdc1ab0e207be2be7dafc2dbbe5ba60e80c91063a5c8b39c6d39
+    priv/bnf/SyntaxBNF-v10.0.1.3
+        The TPTP syntax BNF, version 10.0.1.3, attributed to the TPTP and taken from
+        https://github.com/TPTPWorld/SyntaxBNF at commit 4e42b41d of 2026-12-23:
+        https://raw.githubusercontent.com/TPTPWorld/SyntaxBNF/4e42b41dc4efb6b203ae0bb022a61dbfbee46fe0/SyntaxBNF-v10.0.1.3
+        sha256 856d04dd641b6b23b34cc47b041295a2561d5729bda5c1f99fee190909482bd9
 
     priv/bnf/SZSOntology.bnf
         The BNF of the three SZS ontologies, licensed CC BY 4.0 by its repository
         (https://creativecommons.org/licenses/by/4.0/; see the repository's LICENSE)
         and taken from https://github.com/TPTPWorld/SZSOntologies at commit
-        df81444d of 2026-10-12:
-        https://raw.githubusercontent.com/TPTPWorld/SZSOntologies/df81444d3dfe8a3bd553a0c331865c6cef3e11a9/BNF/SZSOntology.bnf
-        sha256 8d7c0174f3f3ab7972db7334fa01e80198fa81fe121a8dc3281e3c9a6da55e14
+        752b63a7 of 2026-12-23:
+        https://raw.githubusercontent.com/TPTPWorld/SZSOntologies/752b63a79d4ccf3e8e72164ad89ae3eadc71620c/BNF/SZSOntology.bnf
+        sha256 4939207dc628427e28c50a24755ccf18dc3b57e4cd4116fdc843509483263a1e
 
 They are vendored so that installing this package needs no network access. Nothing
 in this repository edits them. The files under lib/, src/ and test/support/ that are
