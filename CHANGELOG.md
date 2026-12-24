@@ -566,7 +566,6 @@ files, and are recorded under Notes below.
   treated as different symbols" — so this compares two declarations at the same
   arity, and `Tptp.Lint.Table` keys on the name alone and cannot express it yet.
 
-[Unreleased]: https://github.com/jcschuster/tptp/compare/v0.3.6...HEAD
 [0.5.0]: https://github.com/jcschuster/tptp/compare/v0.4.3...v0.5.0
 [0.4.3]: https://github.com/jcschuster/tptp/compare/v0.4.2...v0.4.3
 [0.4.2]: https://github.com/jcschuster/tptp/compare/v0.4.1...v0.4.2
