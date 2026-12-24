@@ -7,8 +7,8 @@ defmodule Tptp.SzsTest do
   the shape the generator promises — a closed set of values, a partition into three
   ontologies, a hierarchy that is a DAG — and the two joins the BNF cannot make on
   its own: that `Tptp.Szs.Page` transcribes a mnemonic and a description for every
-  value the BNF defines, and that the `<inference_status_value>` list the
-  vocabulary takes from the BNF is exactly the success ontology's mnemonics in
+  value the BNF defines, and that the `<status_value>` list the
+  vocabulary takes from the `SyntaxBNF` is exactly the success ontology's mnemonics in
   lower case. The rest assert that the reader survives the shapes real prover
   output comes in.
   """
@@ -32,7 +32,7 @@ defmodule Tptp.SzsTest do
       assert length(values) == Ontology.count()
       assert Ontology.ontologies() == [:success, :no_success, :data]
       assert Enum.count(values, &Ontology.success?/1) == 53
-      assert Enum.count(values, &Ontology.no_success?/1) == 29
+      assert Enum.count(values, &Ontology.no_success?/1) == 30
       assert Enum.count(values, &Ontology.data?/1) == 30
 
       for value <- values do
@@ -241,7 +241,7 @@ defmodule Tptp.SzsTest do
     end
   end
 
-  describe "<inference_status_value>" do
+  describe "<status_value>" do
     test "every value the vocabulary admits in status(...) resolves to a success value" do
       for word <- Vocabulary.status_value_values() do
         assert {:ok, value} = Page.from_status_value(word), "#{word} is not transcribed"

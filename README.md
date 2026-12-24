@@ -12,7 +12,7 @@
 [![CI](https://github.com/jcschuster/tptp/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/jcschuster/tptp/actions/workflows/ci.yml)
 [![Corpus](https://github.com/jcschuster/tptp/actions/workflows/corpus.yml/badge.svg)](https://github.com/jcschuster/tptp/actions/workflows/corpus.yml)
 [![BNF](https://github.com/jcschuster/tptp/actions/workflows/bnf.yml/badge.svg)](https://github.com/jcschuster/tptp/actions/workflows/bnf.yml)
-[![SyntaxBNF](https://img.shields.io/badge/SyntaxBNF-v10.0.1.1-c4a7e7.svg)](https://github.com/TPTPWorld/SyntaxBNF)
+[![SyntaxBNF](https://img.shields.io/badge/SyntaxBNF-v10.0.1.3-c4a7e7.svg)](https://github.com/TPTPWorld/SyntaxBNF)
 [![License](https://img.shields.io/hexpm/l/tptp.svg)](LICENSE)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23063474.svg)](https://doi.org/10.5281/zenodo.23063474)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/jcschuster/tptp/badge)](https://scorecard.dev/viewer/?uri=github.com/jcschuster/tptp)
@@ -52,7 +52,7 @@ flowchart LR
 5. **Check** the `:==` well-formedness conditions and the cross-statement
    conditions.
 6. **Print** a tree back to TPTP: canonical, pretty, or format-preserving.
-7. **Read** the SZS status lines emitted by ATP systems, over the 112 values and
+7. **Read** the SZS status lines emitted by ATP systems, over the 113 values and
    the `isa` hierarchy of the published SZS ontology BNF.
 8. **Index** a derivation's `source` annotations as a graph, and split a TSTP
    solution file into its header, its derivation and the system output it
@@ -196,8 +196,8 @@ installation requires neither Python, nor awk, nor the BNFs, nor network access:
 
 | Generated                    | From                                                                  |
 | ---------------------------- | --------------------------------------------------------------------- |
-| `src/tptp_parser.yrl`        | `priv/bnf/SyntaxBNF-v10.0.1.1`                                         |
-| `lib/tptp/bnf/vocabulary.ex` | the same, `:==` rules — and `<inference_status_value>` of the SZS BNF |
+| `src/tptp_parser.yrl`        | `priv/bnf/SyntaxBNF-v10.0.1.3`                                         |
+| `lib/tptp/bnf/vocabulary.ex` | the same, `:==` rules                                                 |
 | `lib/tptp/printer/shapes.ex` | the same, `::=` rules                                                 |
 | `test/support/bnf_oracle.ex` | the same BNF, `::-` and `:::` rules                                   |
 | `lib/tptp/szs/ontology.ex`   | `priv/bnf/SZSOntology.bnf`                                            |
@@ -216,7 +216,7 @@ which would otherwise constitute an LALR(1) conflict. The list is produced by
 requiring a fourth is reported rather than absorbed silently.
 
 `Tptp.Szs.Ontology` is generated from [`SZSOntology.bnf`][szsbnf], the TPTP World's
-source of truth for the three SZS ontologies: the 112 values, the ontology each
+source of truth for the three SZS ontologies: the 113 values, the ontology each
 belongs to, and the `isa` hierarchy among them, which is a DAG rather than a tree
 (`Theorem` has three parents). `parents/1`, `children/1`, `ancestors/1`,
 `descendants/1` and `isa?/2` are read off the BNF's rules and nothing is
@@ -224,12 +224,6 @@ transcribed from a diagram. The one thing the BNF does not carry — the mnemoni
 and descriptions of the values — `Tptp.Szs.Page` transcribes from
 [the ontology page][szs] by hand, and a test fails the build when a value the BNF
 defines has no entry there.
-
-The `SyntaxBNF` references `<status_value>` from `<inference_status>` and no longer
-defines it; the SZS BNF states the list as `<inference_status_value>`, and
-`Tptp.Bnf.Vocabulary` takes it from there under the name the reference uses. The
-generator refuses to run if the `SyntaxBNF` defines the rule again or stops
-referencing it.
 
 `Tptp.bnf_version/0` reports the TPTP BNF release the shipped parser was generated
 from. It is distinct from the package version, which is semantic versioning over the
@@ -345,7 +339,7 @@ them from input. This is a security property and is enforced mechanically.
 
 This library is MIT licensed. See [LICENSE](LICENSE).
 
-Redistributed TPTP material is not. `priv/bnf/SyntaxBNF-v10.0.1.1` is the file from
+Redistributed TPTP material is not. `priv/bnf/SyntaxBNF-v10.0.1.3` is the file from
 [github.com/TPTPWorld/SyntaxBNF][bnf], `priv/bnf/SZSOntology.bnf` the file from
 [github.com/TPTPWorld/SZSOntologies][szsbnf] (CC BY 4.0), each carried unmodified
 so that installation requires no network access, and `lib/tptp/szs/page.ex` quotes

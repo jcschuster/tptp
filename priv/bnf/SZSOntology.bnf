@@ -1,5 +1,9 @@
-------------------------------------------------------------------------------
-%----The SZS ontologies, generated from SZS_BNF.thy.
+%------------------------------------------------------------------------------
+% v1.0.0 - First release.
+% v1.1.0 - Added InstructionsOut to the NoSuccess ontology.
+% v1.2.0 - Renamed <inference_status_value> to <status_value>.
+%------------------------------------------------------------------------------
+%----The SZS ontologies, generated from SZS_BNF.thy
 
 %----A status value, as used in a % SZS status line
 <SZS>                    ::= <Success> | <NoSuccess> | <Data>
@@ -129,11 +133,13 @@
 <Unsemantic>             ::= Unsemantic
 <UsageError>             ::= UsageError
 <User>                   ::= User
-<ResourceOut>            ::= ResourceOut | <Timeout> | <MemoryOut>
+<ResourceOut>            ::= ResourceOut | <Timeout> | <MemoryOut> |
+                             <InstructionsOut>
 <Timeout>                ::= Timeout | <CPUTimeout> | <WCTimeout>
 <CPUTimeout>             ::= CPUTimeout
 <WCTimeout>              ::= WCTimeout
 <MemoryOut>              ::= MemoryOut
+<InstructionsOut>        ::= InstructionsOut
 <Incomplete>             ::= Incomplete
 <Inappropriate>          ::= Inappropriate
 <Incorrect>              ::= Incorrect
@@ -183,10 +189,10 @@
 <None>                   ::= None
 
 %----A success ontology value inside a TPTP inference record
-<inference_status_value> ::= suc | ssu | unp | sap | tap | esa | eta | sat |
+<status_value>           ::= suc | ssu | unp | sap | tap | esa | eta | sat |
                              fsa | thm | fth | sth | eqv | tac | wec | eth |
                              tau | ftt | wtc | wth | mex | noc | cax | sca |
                              tca | wca | cup | csp | ctp | ecs | eca | csa |
                              fcs | cth | fct | sct | ceq | unc | wcc | ect |
                              uns | fun | wuc | wct | cmx | scc | uca
-------------------------------------------------------------------------------
+%------------------------------------------------------------------------------

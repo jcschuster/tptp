@@ -101,16 +101,13 @@ defmodule Tptp.Bnf.GeneratorTest do
     end
   end
 
-  describe "vocabularies/2" do
+  describe "vocabularies/1" do
     setup do
-      {source, entries} = Generator.vocabularies(Bnf.vendored_path!(), Bnf.szs_path!())
+      {source, entries} = Generator.vocabularies(Bnf.vendored_path!())
       %{source: source, entries: Map.new(entries)}
     end
 
     test "extracts every closed :== word list at the size the BNF states", %{entries: entries} do
-      # `status_value` is the one list not read from the SyntaxBNF: it is
-      # `<inference_status_value>` of the SZS BNF, under the name the SyntaxBNF
-      # references. See `Tptp.Bnf.Generator.vocabularies/2`.
       assert Map.new(entries, fn {name, words} -> {name, length(words)} end) == %{
                "defined_functor" => 19,
                "defined_predicate" => 7,
@@ -198,30 +195,8 @@ defmodule Tptp.Bnf.GeneratorTest do
       refute Map.has_key?(entries, "th1_quantified_type")
     end
 
-    test "takes <status_value> from the SZS BNF, in its order", %{entries: entries} do
-      assert entries["status_value"] ==
-               Szs.read!(Bnf.szs_path!()).mnemonics
-
-      assert hd(entries["status_value"]) == "suc"
-      assert "thm" in entries["status_value"]
-    end
-
-    test "refuses a SyntaxBNF that defines <status_value> itself" do
-      path = Path.join(System.tmp_dir!(), "SyntaxBNF-v0.0.0.0")
-      File.write!(path, "<inference_status> :== status(<status_value>)\n<status_value> :== thm\n")
-
-      assert_raise ArgumentError, ~r/defines <status_value> itself/, fn ->
-        Generator.vocabularies(path, Bnf.szs_path!())
-      end
-    end
-
-    test "refuses a SyntaxBNF that no longer references <status_value>" do
-      path = Path.join(System.tmp_dir!(), "SyntaxBNF-v0.0.0.1")
-      File.write!(path, "<inference_status> :== <inference_info>\n")
-
-      assert_raise ArgumentError, ~r/no longer references <status_value>/, fn ->
-        Generator.vocabularies(path, Bnf.szs_path!())
-      end
+    test "<status_value> is the SZS BNF's list, in its order", %{entries: entries} do
+      assert entries["status_value"] == Szs.read!(Bnf.szs_path!()).mnemonics
     end
 
     test "matches the committed module", %{source: source} do

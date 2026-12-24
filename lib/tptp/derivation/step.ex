@@ -19,7 +19,7 @@ defmodule Tptp.Derivation.Step do
   ## `status`
 
   `info` is the whole `<useful_info>` list as parsed, and is not interpreted.
-  `status` is the one thing read out of it: an `<inference_status_value>` is the
+  `status` is the one thing read out of it: a `<status_value>` is the
   SZS success ontology's mnemonic in lower case, which `Tptp.Szs.Ontology` already
   models. A word the ontology does not know leaves `status: nil` and raises
   nothing — the word is still in `info`, which is where an annotation this library

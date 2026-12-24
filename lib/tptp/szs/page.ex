@@ -20,7 +20,7 @@ defmodule Tptp.Szs.Page do
   sensitive. The lower-case three-letter form occurring inside a TPTP
   `status(...)` annotation has a separate entry point, `from_status_value/1`,
   which searches the success ontology alone, that being the only source
-  `<inference_status_value>` draws from, as the test suite verifies against the BNF.
+  `<status_value>` draws from, as the test suite verifies against the BNF.
 
   `Ass` and `ASS` are a second such pair: `Ass` is `Assurance` in the data
   ontology and `ASS` is `Assumed` in the no-success ontology.
@@ -50,7 +50,7 @@ defmodule Tptp.Szs.Page do
   The page these mnemonics and descriptions are transcribed from.
 
   The page carries no version number, so there is nothing finer to report. The
-  transcription was last checked against it on 2026-09-10.
+  transcription was last checked against it on 2026-12-24.
   """
   @spec source() :: binary()
   def source, do: "https://szs.tptp.org"
@@ -120,6 +120,7 @@ defmodule Tptp.Szs.Page do
   def from_mnemonic("IMo"), do: {:ok, :infinite_model}
   def from_mnemonic("INC"), do: {:ok, :incomplete}
   def from_mnemonic("INE"), do: {:ok, :input_error}
+  def from_mnemonic("INO"), do: {:ok, :instructions_out}
   def from_mnemonic("INP"), do: {:ok, :in_progress}
   def from_mnemonic("IPr"), do: {:ok, :incomplete_proof}
   def from_mnemonic("Int"), do: {:ok, :interpretation}
@@ -189,7 +190,7 @@ defmodule Tptp.Szs.Page do
   @doc """
   Turn the lower-case mnemonic inside a TPTP `status(...)` annotation into an atom.
 
-  `<inference_status_value>` in the SZS BNF is the success ontology's mnemonic,
+  `<status_value>` in the SZS BNF is the success ontology's mnemonic,
   lower-cased, and the test suite checks that all of them are present here.
 
       iex> Tptp.Szs.Page.from_status_value("thm")
@@ -335,6 +336,7 @@ defmodule Tptp.Szs.Page do
   def mnemonic(:cpu_timeout), do: "CTO"
   def mnemonic(:wc_timeout), do: "WTO"
   def mnemonic(:memory_out), do: "MMO"
+  def mnemonic(:instructions_out), do: "INO"
   def mnemonic(:incomplete), do: "INC"
   def mnemonic(:inappropriate), do: "IAP"
   def mnemonic(:incorrect), do: "ICT"
@@ -582,6 +584,10 @@ defmodule Tptp.Szs.Page do
   def describe(:cpu_timeout), do: "Software stopped because the CPU time limit ran out."
   def describe(:wc_timeout), do: "Software stopped because the wall clock time limit ran out."
   def describe(:memory_out), do: "Software stopped because the memory limit ran out."
+
+  def describe(:instructions_out),
+    do: "Software stopped because the instruction limit ran out."
+
   def describe(:incomplete), do: "Software gave up because it's incomplete."
 
   def describe(:inappropriate),
