@@ -104,54 +104,64 @@ defmodule Tptp.Printer.Canonical do
       ["fof", "(", "a", ",", "axiom", ",", "p", "&", "q", ")", "."]
   """
   @spec tokens(printable()) :: [binary()]
-  def tokens(%Annotated{} = statement) do
-    [Atom.to_string(statement.language), "("] ++
-      tokens(statement.name) ++
-      [","] ++
-      tokens(statement.role) ++
-      [","] ++ tokens(statement.formula) ++ annotations(statement) ++ [")", "."]
+  def tokens(printable), do: tokens(printable, [])
+
+  # Each clause prepends to the tokens that follow it: appending instead would copy a
+  # subterm's tokens once per enclosing level, quadratic in a deeply nested formula.
+  defp tokens(%Annotated{} = statement, rest) do
+    rest = annotations(statement, [")", "." | rest])
+    rest = tokens(statement.role, ["," | tokens(statement.formula, rest)])
+
+    [Atom.to_string(statement.language), "(" | tokens(statement.name, ["," | rest])]
   end
 
-  def tokens(%Include{} = statement) do
-    ["include", "("] ++ tokens(statement.file_name) ++ selection(statement) ++ [")", "."]
+  defp tokens(%Include{} = statement, rest) do
+    ["include", "(" | tokens(statement.file_name, selection(statement, [")", "." | rest]))]
   end
 
-  def tokens(%Node{children: [], text: text}) when is_binary(text), do: [text]
+  defp tokens(%Node{children: [], text: text}, rest) when is_binary(text), do: [text | rest]
 
-  def tokens(%Node{kind: kind, children: children}) do
+  defp tokens(%Node{kind: kind, children: children}, rest) do
     case Shapes.shape(kind, length(children)) do
-      {:separated, separator} ->
-        children |> Enum.map(&tokens/1) |> Enum.intersperse([separator]) |> Enum.concat()
-
-      nil ->
-        unshaped(kind, children)
-
-      items ->
-        fill(items, children)
+      {:separated, separator} -> separated(children, separator, rest)
+      nil -> unshaped(kind, children, rest)
+      items -> fill(items, children, rest)
     end
   end
 
-  defp unshaped(kind, []), do: List.wrap(Token.spelling(kind))
-  defp unshaped(_kind, children), do: Enum.flat_map(children, &tokens/1)
+  defp separated([], _separator, rest), do: rest
+  defp separated([child], _separator, rest), do: tokens(child, rest)
 
-  defp fill([], _children), do: []
-  defp fill([:slot | items], [child | children]), do: tokens(child) ++ fill(items, children)
-  defp fill([:slot | items], []), do: fill(items, [])
-  defp fill([literal | items], children), do: [literal | fill(items, children)]
-
-  defp annotations(%Annotated{source: nil}), do: []
-
-  defp annotations(%Annotated{source: source, info: nil}), do: [","] ++ tokens(source)
-
-  defp annotations(%Annotated{source: source, info: info}) do
-    [","] ++ tokens(source) ++ [","] ++ tokens(info)
+  defp separated([child | children], separator, rest) do
+    tokens(child, [separator | separated(children, separator, rest)])
   end
 
-  defp selection(%Include{selection: nil}), do: []
+  defp unshaped(kind, [], rest), do: List.wrap(Token.spelling(kind)) ++ rest
+  defp unshaped(_kind, children, rest), do: List.foldr(children, rest, &tokens/2)
 
-  defp selection(%Include{selection: selection, space_name: nil}), do: [","] ++ tokens(selection)
+  defp fill([], _children, rest), do: rest
 
-  defp selection(%Include{selection: selection, space_name: space}) do
-    [","] ++ tokens(selection) ++ [","] ++ tokens(space)
+  defp fill([:slot | items], [child | children], rest) do
+    tokens(child, fill(items, children, rest))
+  end
+
+  defp fill([:slot | items], [], rest), do: fill(items, [], rest)
+  defp fill([literal | items], children, rest), do: [literal | fill(items, children, rest)]
+
+  defp annotations(%Annotated{source: nil}, rest), do: rest
+  defp annotations(%Annotated{source: source, info: nil}, rest), do: ["," | tokens(source, rest)]
+
+  defp annotations(%Annotated{source: source, info: info}, rest) do
+    ["," | tokens(source, ["," | tokens(info, rest)])]
+  end
+
+  defp selection(%Include{selection: nil}, rest), do: rest
+
+  defp selection(%Include{selection: selection, space_name: nil}, rest) do
+    ["," | tokens(selection, rest)]
+  end
+
+  defp selection(%Include{selection: selection, space_name: space}, rest) do
+    ["," | tokens(selection, ["," | tokens(space, rest)])]
   end
 end
