@@ -10,6 +10,13 @@ moves when TPTP moves, not when this library does.
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-29
+
+### Fixed
+
+- `Tptp.Printer.Canonical.tokens/1`, and so both printers built on it, no longer
+  takes quadratic time in the nesting depth of a formula.
+
 ## [0.5.0] - 2026-12-24
 
 ### Added
@@ -566,6 +573,7 @@ files, and are recorded under Notes below.
   treated as different symbols" — so this compares two declarations at the same
   arity, and `Tptp.Lint.Table` keys on the name alone and cannot express it yet.
 
+[0.5.1]: https://github.com/jcschuster/tptp/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/jcschuster/tptp/compare/v0.4.3...v0.5.0
 [0.4.3]: https://github.com/jcschuster/tptp/compare/v0.4.2...v0.4.3
 [0.4.2]: https://github.com/jcschuster/tptp/compare/v0.4.1...v0.4.2

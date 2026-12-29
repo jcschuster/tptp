@@ -17,8 +17,8 @@ defmodule Tptp.PrinterCorpusTest do
       kind without one falls back to concatenating its children, which loses the
       syntax around them, so this is what stops that being silent.
     * **The pretty printer moves nothing but white space.** At three widths, its
-      token sequence is the canonical printer's token sequence — and at a width
-      nothing can exceed, its output is byte-identical to the canonical form. The
+      token sequence is the canonical printer's token sequence — and at the width
+      of the canonical form, its output is byte-identical to the canonical form. The
       second is what pins the first down: without it, both printers could be wrong
       the same way.
 
@@ -96,9 +96,10 @@ defmodule Tptp.PrinterCorpusTest do
 
     Enum.find_value(file.statements, :ok, fn statement ->
       canonical = Canonical.tokens(statement)
+      flat = Canonical.to_string(statement)
 
       cond do
-        Pretty.to_string(statement, width: 1_000_000) != Canonical.to_string(statement) ->
+        Pretty.to_string(statement, width: byte_size(flat)) != flat ->
           {path, :not_canonical_when_flat, Statement.text(statement, source)}
 
         Enum.any?([20, 60, 100], &(tokens(Pretty.to_string(statement, width: &1)) != canonical)) ->
